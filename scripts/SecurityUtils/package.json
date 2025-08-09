@@ -1,0 +1,33 @@
+{
+  "name": "@arrow/security-utils",
+  "version": "1.0.0",
+  "description": "Security utilities and encryption tools for Arrow AI system",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/test.js",
+    "audit": "node audit.js"
+  },
+  "keywords": ["arrow", "security", "encryption", "authentication", "authorization"],
+  "author": "Arrow Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "crypto-js": "^4.2.0",
+    "node-rsa": "^1.1.1",
+    "speakeasy": "^2.0.0",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "validator": "^13.11.0",
+    "xss": "^1.0.14",
+    "argon2": "^0.31.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

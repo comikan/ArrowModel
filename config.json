@@ -1,0 +1,89 @@
+{
+  "database": {
+    "database_url": "sqlite+aiosqlite:///arrow.db",
+    "redis_url": "redis://localhost:6379"
+  },
+  "datasets": {
+    "data_path": "./data",
+    "default_datasets": [
+      {
+        "dataset_id": "sample_text_data",
+        "source": "huggingface:imdb",
+        "metadata": {
+          "description": "Sample movie review dataset",
+          "task_type": "sentiment_analysis"
+        }
+      }
+    ]
+  },
+  "models": {
+    "default_models": [
+      {
+        "model_id": "text_classifier",
+        "model_type": "huggingface",
+        "model_path": "distilbert-base-uncased",
+        "max_tokens": 512,
+        "temperature": 0.7,
+        "enabled": true,
+        "metadata": {
+          "description": "DistilBERT text classifier",
+          "task_type": "classification"
+        }
+      },
+      {
+        "model_id": "custom_model",
+        "model_type": "custom",
+        "model_path": "./models/custom_model",
+        "max_tokens": 2048,
+        "temperature": 0.8,
+        "enabled": true,
+        "metadata": {
+          "description": "Custom AI model",
+          "task_type": "general"
+        }
+      }
+    ]
+  },
+  "rules": {
+    "default_rules": [
+      {
+        "rule_id": "input_length_validation",
+        "rule_type": "validation",
+        "conditions": {"max_length": 10000},
+        "actions": {"function": "validate_input_length"},
+        "priority": 100,
+        "enabled": true,
+        "description": "Validate input length limits"
+      },
+      {
+        "rule_id": "content_safety_filter",
+        "rule_type": "content_filtering",
+        "conditions": {"blocked_patterns": ["harmful", "toxic", "inappropriate"]},
+        "actions": {"function": "validate_content_safety"},
+        "priority": 90,
+        "enabled": true,
+        "description": "Filter harmful content"
+      },
+      {
+        "rule_id": "rate_limiting",
+        "rule_type": "rate_limiting",
+        "conditions": {"requests_per_minute": 60},
+        "actions": {"function": "check_rate_limit"},
+        "priority": 80,
+        "enabled": true,
+        "description": "Rate limiting for API requests"
+      }
+    ]
+  },
+  "server": {
+    "host": "localhost",
+    "port": 8080,
+    "cors_origins": ["http://localhost:8080"],
+    "max_request_size": "10MB"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "arrow.log"
+  }
+}

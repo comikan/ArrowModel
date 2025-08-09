@@ -1,0 +1,40 @@
+{
+  "name": "@arrow/data-processor",
+  "version": "1.0.0",
+  "description": "Advanced data processing utilities for Arrow AI system",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/test.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": ["arrow", "data", "processing", "ai", "ml"],
+  "author": "Arrow Team",
+  "license": "MIT",
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "csv-parser": "^3.0.0",
+    "json2csv": "^6.1.0",
+    "moment": "^2.29.4",
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "sharp": "^0.32.6",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arrow-ai/data-processor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arrow-ai/data-processor/issues"
+  },
+  "homepage": "https://github.com/arrow-ai/data-processor#readme"
+}
